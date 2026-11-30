@@ -100,6 +100,9 @@
    用分流 DNS（公共 DNS 解析常规域名 + 校园 DNS 解析校内域名）可以解决。
 5. **别只看信号强度选 AP**。一个 `-23 dBm` 的 AP 可能因为客户端太多，
    重传率高达 43%；看 `tx retries / tx packets` 才准。
+6. **跑久了要重启**。实测 21 天后 `MemFree` 还有 23MB 但 `MemAvailable` 只剩 2.5MB
+   （内存碎片化），吞吐从 88 Mbps 崩到 4 Mbps。**建议每周自动重启一次**
+   （`0 4 * * 1 /sbin/reboot`）。详见 [排错 #19](docs/troubleshooting.md#19-跑久了吞吐掉到个位数)。
 
 ---
 
